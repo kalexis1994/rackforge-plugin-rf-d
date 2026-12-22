@@ -34,6 +34,7 @@ EXE = ".exe" if os.name == "nt" else ""
 PLUGIN_ID = "org.rackforge.lab.rf-d-voice"
 SCHEMA = ROOT / "plugin/voice/parameters.json"
 CONTROL_LAYOUT = SCHEMA.with_name("control-layout.json")
+SMALL_INTERFACE = SCHEMA.with_name("small.json")
 CAPACITY = 4096
 SAMPLE_RATE = 48_000
 MARGIN_NS = 128 * 1e9 / SAMPLE_RATE / 2
@@ -167,10 +168,12 @@ def parameter_schema(bank, emphasis, modulation, performance, external, feedback
     return schema
 
 
-def package_template(destination, schema, catalog, version, bank, external, programs=False):
+def package_template(destination, schema, catalog, version, bank, external, programs=False, *, factory=False):
     shutil.copytree(PACKAGE, destination)
     write(destination / "metadata/parameters.json", schema)
     write(destination / "metadata/presets.json", catalog)
+    if factory:
+        shutil.copyfile(SMALL_INTERFACE, destination / "metadata/small.json")
     if programs:
         layout = json.loads(CONTROL_LAYOUT.read_text(encoding="utf8"))
         assert layout["plugin_id"] == PLUGIN_ID
@@ -580,7 +583,7 @@ def main(argv=None, *, inspect_audio=None, legacy_timbre=False, wide_pulse_duty=
             if factory:
                 verify_presets(render, programs, factory_programs, report)
             template = folder / "package"
-            package_template(template, schema, catalog, version, bank, external, midi)
+            package_template(template, schema, catalog, version, bank, external, midi, factory=factory)
             if args.package:
                 artifact = ROOT / f"artifacts/rf-d-voice-{version}.rfplugin"
                 archive, store = folder / artifact.name, folder / "store"

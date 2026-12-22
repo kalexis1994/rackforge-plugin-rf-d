@@ -1,0 +1,378 @@
+{
+  "schema_version": 2,
+  "plugin_id": "org.rackforge.lab.rf-d-voice",
+  "home": {
+    "layout": "dashboard",
+    "components": [
+      {
+        "type": "program",
+        "illustration_rows": [
+          { "parameter": "osc1_wave", "enabled_by": "osc1_enabled" },
+          { "parameter": "osc2_wave", "enabled_by": "osc2_enabled" },
+          { "parameter": "osc3_wave", "enabled_by": "osc3_enabled" }
+        ]
+      },
+      { "type": "indicator", "parameter": "cutoff", "label": "Cut" },
+      { "type": "indicator", "parameter": "emphasis", "label": "Emph" }
+    ]
+  },
+  "menu": {
+    "layout": "carousel",
+    "items": [
+      { "target": "programs" },
+      { "target": "presets" },
+      { "target": "page:osc1", "parameter": "osc1_wave", "label": "Osc 1", "illustration": "@vco-1" },
+      { "target": "page:osc2", "parameter": "osc2_wave", "label": "Osc 2", "illustration": "@vco-2" },
+      { "target": "page:osc3", "parameter": "osc3_wave", "label": "Osc 3", "illustration": "@vco-3" },
+      { "target": "page:mixer", "parameter": "saw_mix", "label": "Mixer", "illustration": "@mixer" },
+      { "target": "page:filter", "parameter": "cutoff", "label": "Filter", "illustration": "@ladder" },
+      { "target": "page:filter_contour", "parameter": "filter_attack", "label": "Filter Env", "illustration": "@contour" },
+      { "target": "page:loudness_contour", "parameter": "loudness_attack", "label": "Amp Env", "illustration": "@output" },
+      { "target": "page:modulation", "parameter": "modulation_mix", "label": "Modulation", "illustration": "@modulation" },
+      { "target": "page:performance", "parameter": "voice_mode", "label": "Voices", "illustration": "@keys" },
+      { "target": "page:performance", "parameter": "glide_time", "label": "Glide", "illustration": "@glide" },
+      { "target": "page:performance", "parameter": "mod_wheel", "label": "Keyboard", "illustration": "@wheel" },
+      { "target": "page:control_inputs", "parameter": "pitch_cv", "label": "CV Inputs", "illustration": "@jacks" },
+      { "target": "page:output", "parameter": "output_level", "label": "Output", "illustration": "@output" },
+      { "target": "controls" }
+    ]
+  },
+  "programs": {
+    "layout": "vertical",
+    "items": [
+      { "program": "classic_saw", "illustration": "@model-d" },
+      { "program": "round_sub", "illustration": "@woofer" },
+      { "program": "feedback_bass", "illustration": "@woofer" },
+      { "program": "glide_lead", "illustration": "@glide" },
+      { "program": "wheel_vibrato", "illustration": "@wheel" },
+      { "program": "filter_brass", "illustration": "@brass" },
+      { "program": "pulse_pluck", "illustration": "@strings" },
+      { "program": "noise_sweep", "illustration": "@orbit" },
+      { "program": "interval_drone", "illustration": "@orbit" },
+      { "program": "nickel_bass", "illustration": "@woofer" },
+      { "program": "amber_reed", "illustration": "@wind" },
+      { "program": "rosin_string", "illustration": "@strings" },
+      { "program": "porcelain_blocks", "illustration": "@bars" },
+      { "program": "fourth_and_fifth", "illustration": "@model-d" },
+      { "program": "shutter_pulse", "illustration": "@square" },
+      { "program": "copper_sidebands", "illustration": "@orbit" },
+      { "program": "ladder_whistle", "illustration": "@wind" },
+      { "program": "oxide_bass", "illustration": "@woofer" },
+      { "program": "rubber_octave", "illustration": "@woofer" },
+      { "program": "chrome_lead", "illustration": "@model-d" },
+      { "program": "hollow_flute", "illustration": "@wind" },
+      { "program": "clay_drum", "illustration": "@bars" },
+      { "program": "slow_beacon", "illustration": "@orbit" },
+      { "program": "ladder_zap", "illustration": "@ladder" },
+      { "program": "afterglow_strings", "illustration": "@strings" },
+      { "program": "brass_section", "illustration": "@brass" },
+      { "program": "copper_comp", "illustration": "@brass" },
+      { "program": "reed_choir", "illustration": "@wind" },
+      { "program": "felt_keys", "illustration": "@keys" },
+      { "program": "glass_tines", "illustration": "@glass" },
+      { "program": "dry_clav", "illustration": "@keys" },
+      { "program": "drawbar_chords", "illustration": "@pipes" },
+      { "program": "ivory_combo", "illustration": "@pipes" },
+      { "program": "maple_pluck", "illustration": "@strings" },
+      { "program": "amber_marimba", "illustration": "@bars" },
+      { "program": "woven_pad", "illustration": "@strings" },
+      { "program": "stillwater", "illustration": "@orbit" },
+      { "program": "air_ensemble", "illustration": "@wind" },
+      { "program": "night_current", "illustration": "@orbit" },
+      { "program": "ember_pulse", "illustration": "@square" }
+    ]
+  },
+  "symbols": [
+    {
+      "id": "model-d",
+      "small": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\">\n  <path fill-rule=\"evenodd\" d=\"M0 5L14 1L15 8L1 12ZM2 6H4V8H2ZM5 5H7V7H5ZM8 4H10V6H8ZM11 3H13V5H11Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M0 5L2 10L3 14L6 17L20 13V15.5L5 20L0 15Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M2 13L5 12L9 17L5 18Z M7 11.5L9 11L13 16L11 16.5Z M11 10.5L13 10L17 15L15 15.5Z M15 9.5L16 9L20 13L18 14Z\"/>\n</svg>",
+      "medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\">\n  <path fill-rule=\"evenodd\" d=\"M0 7.5L2.16 19.5L7.92 27.5L7.92 30.5L0 24Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M0 7.5L24 2.46L25.98 13.46L1.98 18.5ZM2.5 9.58a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM6.89 8.65a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM11.29 7.73a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM15.7 6.81a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM20.1 5.88a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM3.49 15.08a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM7.88 14.15a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM12.29 13.23a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM16.68 12.31a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM21.09 11.38a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M2.92 20.55L26.92 15.51L31.92 22.46L7.92 27.5ZM7.66 19.55L10.01 19.06L13.39 23.76L12.54 23.94L14.16 26.19L13.51 26.33L11.89 24.08L11.04 24.25ZM11.07 18.84L13.42 18.34L16.81 23.04L15.96 23.22L17.58 25.47L16.93 25.61L15.31 23.36L14.46 23.54ZM15.17 17.98L16.17 17.77L19.55 22.47L19.38 22.5L20.99 24.75L20.34 24.89L18.73 22.64L18.55 22.68ZM17.91 17.4L20.26 16.91L23.64 21.61L22.79 21.79L24.41 24.04L23.76 24.17L22.14 21.92L21.29 22.1ZM21.32 16.68L23.67 16.19L27.06 20.89L26.21 21.07L27.83 23.32L27.18 23.46L25.56 21.21L24.71 21.38Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M7.92 27.5L31.92 22.46L31.92 25.46L7.92 30.5Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M1.08 18L3.08 17.58L9.92 27.08L7.92 27.5Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M23.58 13.28L25.08 12.96L31.92 22.46L30.42 22.77Z\"/>\n</svg>",
+      "large": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">\n  <path fill-rule=\"evenodd\" d=\"M0 15L4.32 39L15.84 55L15.84 61L0 48Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M0 15L48 4.92L51.96 26.92L3.96 37ZM2.92 18.16a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM8.92 16.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM19.92 14.59a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM30.92 12.28a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM36.92 11.02a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM42.92 9.76a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM4.18 25.16a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM10.18 23.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM21.18 21.59a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM32.18 19.28a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM38.18 18.02a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM44.18 16.76a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM5.08 30.54L8.68 29.78L9.31 33.28L5.71 34.04ZM11.08 29.28L14.68 28.52L15.31 32.02L11.71 32.78ZM22.08 26.97L25.68 26.21L26.31 29.71L22.71 30.47ZM33.08 24.66L36.68 23.9L37.31 27.4L33.71 28.16ZM39.08 23.4L42.68 22.64L43.31 26.14L39.71 26.9ZM45.08 22.14L48.68 21.38L49.31 24.88L45.71 25.64ZM15.36 13.85L16.56 13.6L19.8 31.6L18.6 31.85ZM26.36 11.54L27.56 11.29L30.8 29.29L29.6 29.54Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M5.94 41.25L53.94 31.17L63.84 44.92L15.84 55ZM14.9 39.37L18.7 38.57L25.36 47.82L24.09 48.09L27.33 52.59L26.07 52.85L22.83 48.35L21.56 48.62ZM20.75 38.14L24.55 37.34L31.21 46.59L29.94 46.86L33.18 51.36L31.92 51.62L28.68 47.12L27.41 47.39ZM27.51 36.72L29.51 36.3L36.17 45.55L35.8 45.63L39.04 50.13L37.78 50.39L34.54 45.89L34.17 45.97ZM32.47 35.68L36.27 34.88L42.93 44.13L41.66 44.4L44.9 48.9L43.64 49.16L40.4 44.66L39.13 44.93ZM38.33 34.45L42.13 33.65L48.79 42.9L47.52 43.17L50.76 47.67L49.5 47.93L46.26 43.43L44.99 43.7ZM44.18 33.22L47.98 32.42L54.64 41.67L53.37 41.94L56.61 46.44L55.35 46.7L52.11 42.2L50.84 42.47Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M15.84 55L63.84 44.92L63.84 50.92L15.84 61Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M2.16 36L6.16 35.16L19.84 54.16L15.84 55Z\"/>\n  <path fill-rule=\"evenodd\" d=\"M47.16 26.55L50.16 25.92L63.84 44.92L60.84 45.55Z\"/>\n</svg>"
+    },
+    {
+      "id": "brass",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 14H5V16H25Q31 16 38 8V29Q31 21 25 21H5V23H1Z'/><path fill-rule='evenodd' d='M7 20H11V25Q11 28 14 28H22Q25 28 25 25V20H29V26Q29 32 23 32H13Q7 32 7 26Z'/><path fill-rule='evenodd' d='M10 10h3v7h-3ZM9 7h5v3h-5ZM16 10h3v7h-3ZM15 7h5v3h-5ZM22 10h3v7h-3ZM21 7h5v3h-5Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 14H5V16H25Q31 16 38 8V29Q31 21 25 21H5V23H1Z'/><path fill-rule='evenodd' d='M7 20H11V25Q11 28 14 28H22Q25 28 25 25V20H29V26Q29 32 23 32H13Q7 32 7 26Z'/><path fill-rule='evenodd' d='M10 10h3v7h-3ZM9 7h5v3h-5ZM10 21h3v4h-3ZM16 10h3v7h-3ZM15 7h5v3h-5ZM16 21h3v4h-3ZM22 10h3v7h-3ZM21 7h5v3h-5ZM22 21h3v4h-3Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 14H5V16H25Q31 16 38 8V29Q31 21 25 21H5V23H1ZM29 17L35 14V16L29 18Z'/><path fill-rule='evenodd' d='M7 20H11V25Q11 28 14 28H22Q25 28 25 25V20H29V26Q29 32 23 32H13Q7 32 7 26Z'/><path fill-rule='evenodd' d='M10 10h3v7h-3ZM9 7h5v3h-5ZM10 21h3v4h-3ZM16 10h3v7h-3ZM15 7h5v3h-5ZM16 21h3v4h-3ZM22 10h3v7h-3ZM21 7h5v3h-5ZM22 21h3v4h-3Z'/><path fill-rule='evenodd' d='M36 6h3v25h-3Z'/></svg>"
+    },
+    {
+      "id": "bars",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 12h7v26h-7ZM11 14h7v22h-7ZM20 16h7v18h-7ZM29 18h7v14h-7Z'/><path fill-rule='evenodd' d='M7 3L34 11L33 14L6 6Z'/><path fill-rule='evenodd' d='M2 5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 12h5.5v26h-5.5ZM9.5 14h5.5v22h-5.5ZM17 16h5.5v18h-5.5ZM24.5 18h5.5v14h-5.5ZM32 20h5.5v10h-5.5Z'/><path fill-rule='evenodd' d='M7 3L34 11L33 14L6 6Z'/><path fill-rule='evenodd' d='M2 5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'/><path fill-rule='evenodd' d='M28 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z'/><path fill-rule='evenodd' d='M32 6L17 12L16 10L30 4Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 12h5.5v26h-5.5ZM3.75 15a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM3.75 35a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM9.5 14h5.5v22h-5.5ZM11.25 17a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM11.25 33a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM17 16h5.5v18h-5.5ZM18.75 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM18.75 31a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM24.5 18h5.5v14h-5.5ZM26.25 21a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM26.25 29a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM32 20h5.5v10h-5.5ZM33.75 23a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM33.75 27a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z'/><path fill-rule='evenodd' d='M7 3L34 11L33 14L6 6Z'/><path fill-rule='evenodd' d='M2 5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'/><path fill-rule='evenodd' d='M28 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z'/><path fill-rule='evenodd' d='M32 6L17 12L16 10L30 4Z'/></svg>"
+    },
+    {
+      "id": "glass",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 15L12 5H28L38 15L20 37ZM9 14H15L17 9H14ZM19 14H22L20 9ZM25 14H31L26 9H23ZM10 17L17 27L14 17ZM17 17L20 30L23 17ZM26 17L23 27L30 17Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 15L12 5H28L38 15L20 37ZM9 14H15L17 9H14ZM19 14H22L20 9ZM25 14H31L26 9H23ZM10 17L17 27L14 17ZM17 17L20 30L23 17ZM26 17L23 27L30 17Z'/><path fill-rule='evenodd' d='M34 26q1 4 5 5q-4 1 -5 5q-1 -4 -5 -5q4 -1 5 -5Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 15L12 5H28L38 15L20 37ZM9 14H15L17 9H14ZM19 14H22L20 9ZM25 14H31L26 9H23ZM10 17L17 27L14 17ZM17 17L20 30L23 17ZM26 17L23 27L30 17Z'/><path fill-rule='evenodd' d='M34 26q1 4 5 5q-4 1 -5 5q-1 -4 -5 -5q4 -1 5 -5Z'/><path fill-rule='evenodd' d='M5 2q1 3 4 4q-3 1 -4 4q-1 -3 -4 -4q3 -1 4 -4Z'/></svg>"
+    },
+    {
+      "id": "pipes",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 2h6V31l-3 7 -3 -7ZM9 7h6V31l-3 7 -3 -7ZM17 12h6V31l-3 7 -3 -7ZM25 7h6V31l-3 7 -3 -7ZM33 2h6V31l-3 7 -3 -7Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 2h6V31l-3 7 -3 -7ZM2 26h4v2h-4ZM9 7h6V31l-3 7 -3 -7ZM10 26h4v2h-4ZM17 12h6V31l-3 7 -3 -7ZM18 26h4v2h-4ZM25 7h6V31l-3 7 -3 -7ZM26 26h4v2h-4ZM33 2h6V31l-3 7 -3 -7ZM34 26h4v2h-4Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 2h6V31l-3 7 -3 -7ZM2 26h4v2h-4ZM2.5 4h1v18h-1ZM9 7h6V31l-3 7 -3 -7ZM10 26h4v2h-4ZM10.5 9h1v13h-1ZM17 12h6V31l-3 7 -3 -7ZM18 26h4v2h-4ZM18.5 14h1v8h-1ZM25 7h6V31l-3 7 -3 -7ZM26 26h4v2h-4ZM26.5 9h1v13h-1ZM33 2h6V31l-3 7 -3 -7ZM34 26h4v2h-4ZM34.5 4h1v18h-1Z'/></svg>"
+    },
+    {
+      "id": "strings",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M29 2H36V9L32 11L24 19C28 25 20 22 20 28C19 39 10 40 5 34C0 29 1 20 12 19C18 19 15 11 21 15L29 7Z'/><path fill-rule='evenodd' d='M23 37L38 16L40 18L25 39Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M29 2H36V9L32 11L24 19C28 25 20 22 20 28C19 39 10 40 5 34C0 29 1 20 12 19C18 19 15 11 21 15L29 7ZM7 28L9 26L14 31L12 33Z M12 25L28 9L30 11L14 27Z'/><path fill-rule='evenodd' d='M23 37L38 16L40 18L25 39Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M29 2H36V9L32 11L24 19C28 25 20 22 20 28C19 39 10 40 5 34C0 29 1 20 12 19C18 19 15 11 21 15L29 7ZM7 28L9 26L14 31L12 33Z M12 25L28 9L30 11L14 27ZM7.7 23a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0ZM15.7 31a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z'/><path fill-rule='evenodd' d='M23 37L38 16L40 18L25 39Z'/><path fill-rule='evenodd' d='M20 37L37 13L38 14L21 38Z'/></svg>"
+    },
+    {
+      "id": "woofer",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M7 1H33Q37 1 37 5V35Q37 39 33 39H7Q3 39 3 35V5Q3 1 7 1ZM8 23a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM14 5h12v3h-12Z'/><path fill-rule='evenodd' d='M11 23a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M7 1H33Q37 1 37 5V35Q37 39 33 39H7Q3 39 3 35V5Q3 1 7 1ZM8 23a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM14 5h12v3h-12ZM6.4 6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM30.4 6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z'/><path fill-rule='evenodd' d='M11 23a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM15 23a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M7 1H33Q37 1 37 5V35Q37 39 33 39H7Q3 39 3 35V5Q3 1 7 1ZM8 23a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM14 5h12v3h-12ZM6.4 6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM30.4 6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z'/><path fill-rule='evenodd' d='M11 23a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM15 23a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z'/><path fill-rule='evenodd' d='M17 23a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z'/></svg>"
+    },
+    {
+      "id": "wind",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 32L30 3L38 11L9 40ZM8 31a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM13 26a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM18 21a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM23 16a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z'/><path fill-rule='evenodd' d='M2 23L21 4L23 6L4 25Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 32L30 3L38 11L9 40ZM8.3 31a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0ZM13.3 26a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0ZM18.3 21a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0ZM23.3 16a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0ZM26 12L30 8L33 11L29 15Z'/><path fill-rule='evenodd' d='M2 23L21 4L23 6L4 25Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 32L30 3L38 11L9 40ZM8.3 31a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0ZM13.3 26a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0ZM18.3 21a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0ZM23.3 16a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0ZM26 12L30 8L33 11L29 15Z'/><path fill-rule='evenodd' d='M2 23L21 4L23 6L4 25Z'/><path fill-rule='evenodd' d='M17.6 37a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0ZM22.6 32a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0ZM27.6 27a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0ZM32.6 22a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0Z'/></svg>"
+    },
+    {
+      "id": "keys",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 6H38V34H2ZM5 16H35V31H5Z'/><path fill-rule='evenodd' d='M9 16h3v9h-3ZM14 16h3v9h-3ZM24 16h3v9h-3ZM29 16h3v9h-3Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 6H38V34H2ZM5 16H35V31H5ZM5 9h17v4h-17ZM25 11a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM31 11a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z'/><path fill-rule='evenodd' d='M9 16h3v9h-3ZM14 16h3v9h-3ZM24 16h3v9h-3ZM29 16h3v9h-3Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 6H38V34H2ZM5 16H35V31H5ZM5 9h17v4h-17ZM25 11a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM31 11a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z'/><path fill-rule='evenodd' d='M9 16h3v9h-3ZM14 16h3v9h-3ZM24 16h3v9h-3ZM29 16h3v9h-3Z'/><path fill-rule='evenodd' d='M6 25h1v6h-1ZM11 25h1v6h-1ZM16 25h1v6h-1ZM21 25h1v6h-1ZM26 25h1v6h-1Z'/></svg>"
+    },
+    {
+      "id": "orbit",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M12 20a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z'/><path fill-rule='evenodd' d='M3 28C0 20 28 0 36 7Q40 11 32 18L30 16Q37 7 29 10C18 13 3 25 7 28Q12 33 36 16L39 19C25 31 7 39 3 28Z'/></svg>",
+      "medium": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M12 20a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM17 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z'/><path fill-rule='evenodd' d='M3 28C0 20 28 0 36 7Q40 11 32 18L30 16Q37 7 29 10C18 13 3 25 7 28Q12 33 36 16L39 19C25 31 7 39 3 28Z'/><path fill-rule='evenodd' d='M7 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z'/></svg>",
+      "large": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M12 20a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM17 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z'/><path fill-rule='evenodd' d='M3 28C0 20 28 0 36 7Q40 11 32 18L30 16Q37 7 29 10C18 13 3 25 7 28Q12 33 36 16L39 19C25 31 7 39 3 28Z'/><path fill-rule='evenodd' d='M7 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z'/><path fill-rule='evenodd' d='M29 32a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z'/></svg>"
+    },
+    {
+      "id": "triangle",
+      "small": "<svg viewBox='0 0 36 12'><path d='M0 8L9 0L18 8L27 0L36 8V11L27 4L18 12L9 4L0 11Z'/></svg>"
+    },
+    {
+      "id": "hybrid",
+      "small": "<svg viewBox='0 0 36 12'><path d='M0 9L13 0L18 8L31 0L36 9V12L30 4L17 12L12 4L0 12Z'/></svg>"
+    },
+    {
+      "id": "saw",
+      "small": "<svg viewBox='0 0 36 12'><path d='M0 9L19 0V8L36 0V12H33V5L16 12V5L0 12Z'/></svg>"
+    },
+    {
+      "id": "reverse",
+      "small": "<svg viewBox='0 0 36 12'><path d='M36 9L17 0V8L0 0V12H3V5L20 12V5L36 12Z'/></svg>"
+    },
+    {
+      "id": "square",
+      "small": "<svg viewBox='0 0 36 12'><path d='M0 9H8V0H28V9H36V12H25V3H11V12H0Z'/></svg>"
+    },
+    {
+      "id": "wide",
+      "small": "<svg viewBox='0 0 36 12'><path d='M0 9H11V0H25V9H36V12H22V3H14V12H0Z'/></svg>"
+    },
+    {
+      "id": "narrow",
+      "small": "<svg viewBox='0 0 36 12'><path d='M0 9H13V0H23V9H36V12H20V3H16V12H0Z'/></svg>"
+    },
+    {
+      "id": "vco-1",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M14 9L20 3H24V18H19V9L14 14Z'/><path fill-rule='evenodd' d='M2 33L20 22V30L38 22V37H34V29L16 37V29L2 37Z'/></svg>"
+    },
+    {
+      "id": "vco-2",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M13 3H27V12H18V15H27V19H13V9H22V7H13Z'/><path fill-rule='evenodd' d='M2 33L20 22V30L38 22V37H34V29L16 37V29L2 37Z'/></svg>"
+    },
+    {
+      "id": "vco-3",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M13 3H27V19H13V15H22V13H16V9H22V7H13Z'/><path fill-rule='evenodd' d='M2 33L20 22V30L38 22V37H34V29L16 37V29L2 37Z'/></svg>"
+    },
+    {
+      "id": "mixer",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M5 2h3v36h-3ZM18 2h3v36h-3ZM31 2h3v36h-3Z'/><path fill-rule='evenodd' d='M1 10h11v8h-11ZM14 24h11v8h-11ZM27 15h11v8h-11Z'/></svg>"
+    },
+    {
+      "id": "ladder",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 17H12Q16 17 19 9Q24 1 28 12L39 34H33L24 15L23 12Q19 22 13 22H1Z'/><path fill-rule='evenodd' d='M1 35h38v2h-38Z'/></svg>"
+    },
+    {
+      "id": "contour",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 33L10 4L21 17H31L39 33H34L28 21H19L12 13L6 33Z'/><path fill-rule='evenodd' d='M7 9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM16 19a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM26 19a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'/></svg>"
+    },
+    {
+      "id": "modulation",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 17Q9 0 18 14L24 23Q30 33 39 13V23Q31 40 21 27L14 17Q9 9 1 27Z'/><path fill-rule='evenodd' d='M16 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'/></svg>"
+    },
+    {
+      "id": "wheel",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M6 1H22V39H6ZM9 14H19V17H9ZM9 22H19V25H9Z M25 11L31 3L37 11H33V29H37L31 37L25 29H29V11Z'/></svg>"
+    },
+    {
+      "id": "glide",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M1 30H9Q15 30 17 19T30 5H39V10H30Q25 10 22 21T10 35H1Z'/><path fill-rule='evenodd' d='M1 32a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM31 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'/></svg>"
+    },
+    {
+      "id": "output",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 14H10L20 5V35L10 26H2ZM23 14Q29 20 23 26L26 29Q35 20 26 11ZM30 7Q40 20 30 33L33 36Q46 20 33 4Z'/></svg>"
+    },
+    {
+      "id": "jacks",
+      "small": "<svg viewBox='0 0 40 40'><path fill-rule='evenodd' d='M2 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM6 10a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM2 30a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM6 30a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM22 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM26 10a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM22 30a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM26 30a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'/></svg>"
+    }
+  ],
+  "pages": [
+    {
+      "page": "osc1",
+      "title": "Osc 1",
+      "layout": "portrait",
+      "accent": "gold",
+      "illustration": "@vco-1",
+      "controls": [
+        { "parameter": "osc1_range", "label": "Range" },
+        { "parameter": "osc1_wave", "label": "Wave", "frames": [ "@triangle", "@hybrid", "@saw", "@square", "@wide", "@narrow" ] },
+        { "parameter": "tune", "label": "Tune", "widget": "knob", "decimals": 1 }
+      ]
+    },
+    {
+      "page": "osc2",
+      "title": "Osc 2",
+      "layout": "portrait",
+      "accent": "gold",
+      "illustration": "@vco-2",
+      "controls": [
+        { "parameter": "osc2_range", "label": "Range" },
+        { "parameter": "osc2_wave", "label": "Wave", "frames": [ "@triangle", "@hybrid", "@saw", "@square", "@wide", "@narrow" ] },
+        { "parameter": "osc2_frequency", "label": "Detune", "widget": "knob", "decimals": 1 }
+      ]
+    },
+    {
+      "page": "osc3",
+      "title": "Osc 3",
+      "layout": "portrait",
+      "accent": "gold",
+      "illustration": "@vco-3",
+      "controls": [
+        { "parameter": "osc3_range", "label": "Range" },
+        { "parameter": "osc3_wave", "label": "Wave", "frames": [ "@triangle", "@reverse", "@saw", "@square", "@wide", "@narrow" ] },
+        { "parameter": "osc3_frequency", "label": "Detune", "widget": "knob", "decimals": 1 },
+        { "parameter": "osc3_tracking", "label": "Key Track" }
+      ]
+    },
+    {
+      "page": "mixer",
+      "title": "Mixer",
+      "layout": "portrait",
+      "accent": "cyan",
+      "illustration": "@mixer",
+      "controls": [
+        { "parameter": "saw_mix", "label": "Osc 1 Level", "widget": "knob", "decimals": 0 },
+        { "parameter": "osc1_enabled", "label": "Osc 1 In", "frames": [ "@vco-1" ] },
+        { "parameter": "osc2_level", "label": "Osc 2 Level", "widget": "knob", "decimals": 0 },
+        { "parameter": "osc2_enabled", "label": "Osc 2 In", "frames": [ "@vco-2" ] },
+        { "parameter": "osc3_level", "label": "Osc 3 Level", "widget": "knob", "decimals": 0 },
+        { "parameter": "osc3_enabled", "label": "Osc 3 In", "frames": [ "@vco-3" ] },
+        { "parameter": "noise_level", "label": "Noise Level", "widget": "knob", "decimals": 0 },
+        { "parameter": "noise_enabled", "label": "Noise In" },
+        { "parameter": "external_level", "label": "Ext Level", "widget": "knob", "decimals": 0 },
+        { "parameter": "external_enabled", "label": "Ext In" },
+        { "parameter": "external_overload", "label": "Overload" },
+        { "parameter": "output_feedback", "label": "LO Return" }
+      ]
+    },
+    {
+      "page": "filter",
+      "title": "Filter",
+      "layout": "portrait",
+      "accent": "red",
+      "illustration": "@ladder",
+      "controls": [
+        { "parameter": "cutoff", "label": "Cutoff", "widget": "knob", "decimals": 0 },
+        { "parameter": "emphasis", "label": "Emphasis", "widget": "knob", "decimals": 0 },
+        { "parameter": "contour_amount", "label": "Contour", "widget": "knob", "decimals": 0 },
+        { "parameter": "filter_tracking_one_third", "label": "Track 1/3" },
+        { "parameter": "filter_tracking_two_thirds", "label": "Track 2/3" }
+      ]
+    },
+    {
+      "page": "filter_contour",
+      "title": "Filter Env",
+      "layout": "portrait",
+      "accent": "red",
+      "illustration": "@contour",
+      "controls": [
+        { "parameter": "filter_attack", "label": "Attack", "widget": "knob", "decimals": 0 },
+        { "parameter": "filter_decay", "label": "Decay", "widget": "knob", "decimals": 0 },
+        { "parameter": "filter_sustain", "label": "Sustain", "widget": "knob", "decimals": 0 }
+      ]
+    },
+    {
+      "page": "loudness_contour",
+      "title": "Amp Env",
+      "layout": "portrait",
+      "accent": "gold",
+      "illustration": "@contour",
+      "controls": [
+        { "parameter": "loudness_attack", "label": "Attack", "widget": "knob", "decimals": 0 },
+        { "parameter": "loudness_decay", "label": "Decay", "widget": "knob", "decimals": 0 },
+        { "parameter": "loudness_sustain", "label": "Sustain", "widget": "knob", "decimals": 0 },
+        { "parameter": "decay_enabled", "label": "Decay Link", "frames": [ "@contour" ], "widget": "knob", "decimals": 0 }
+      ]
+    },
+    {
+      "page": "modulation",
+      "title": "Mod",
+      "layout": "portrait",
+      "accent": "green",
+      "illustration": "@modulation",
+      "controls": [
+        { "parameter": "noise_color", "label": "Noise Type" },
+        { "parameter": "modulation_mix", "label": "Osc3/Noise", "widget": "knob", "decimals": 0 },
+        { "parameter": "oscillator_modulation", "label": "Osc Mod", "frames": [ "@modulation" ] },
+        { "parameter": "filter_modulation", "label": "Filter Mod", "frames": [ "@ladder" ] }
+      ]
+    },
+    {
+      "page": "performance",
+      "title": "Keys",
+      "layout": "portrait",
+      "accent": "gold",
+      "illustration": "@keys",
+      "controls": [
+        { "parameter": "glide_enabled", "label": "Glide", "frames": [ "@glide" ] },
+        { "parameter": "glide_time", "label": "Glide Time", "frames": [ "@glide" ], "widget": "knob", "decimals": 0 },
+        { "parameter": "pitch_wheel", "label": "Pitch Wheel", "frames": [ "@wheel" ], "widget": "fader", "decimals": 0 },
+        { "parameter": "mod_wheel", "label": "Mod Wheel", "frames": [ "@wheel" ], "widget": "fader", "decimals": 0 },
+        { "parameter": "glide_pedal", "label": "Glide Pedal" },
+        { "parameter": "decay_pedal", "label": "Decay Pedal" },
+        { "parameter": "glide_pedal_resistance", "label": "Glide R", "widget": "knob", "decimals": 2 },
+        { "parameter": "decay_pedal_resistance", "label": "Decay R", "widget": "knob", "decimals": 2 },
+        { "parameter": "voice_mode", "label": "Voices" },
+        { "parameter": "velocity_loudness", "label": "Velocity", "widget": "knob", "decimals": 0 },
+        { "parameter": "pressure_filter", "label": "Pressure", "widget": "knob", "decimals": 2 }
+      ]
+    },
+    {
+      "page": "output",
+      "title": "Output",
+      "layout": "portrait",
+      "accent": "gold",
+      "illustration": "@output",
+      "controls": [
+        { "parameter": "output_level", "label": "Main Level", "widget": "knob", "decimals": 0 },
+        { "parameter": "main_output_enabled", "label": "Main Out" },
+        { "parameter": "output_jack", "label": "Jack" },
+        { "parameter": "headphones_level", "label": "Phones", "widget": "knob", "decimals": 0 },
+        { "parameter": "tuner_a440", "label": "A-440" }
+      ]
+    },
+    {
+      "page": "control_inputs",
+      "title": "Inputs",
+      "layout": "portrait",
+      "accent": "cyan",
+      "illustration": "@jacks",
+      "controls": [
+        { "parameter": "pitch_cv", "label": "Pitch CV", "widget": "knob", "decimals": 2 },
+        { "parameter": "filter_cv", "label": "Filter CV", "widget": "knob", "decimals": 2 },
+        { "parameter": "loudness_cv", "label": "Amp CV", "widget": "knob", "decimals": 2 },
+        { "parameter": "external_s_trigger", "label": "S-Trigger" }
+      ]
+    }
+  ]
+}
