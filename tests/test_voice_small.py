@@ -55,6 +55,20 @@ class SmallInterfaceTests(unittest.TestCase):
                 self.assertIn((item["target"][5:], item["parameter"]), presented)
                 self.assertFalse(self.controls[item["parameter"]]["flags"].get("read_only", False))
 
+    def test_optical_variants_have_distinct_drawings_and_preserve_aspect(self):
+        from xml.etree import ElementTree
+
+        for symbol in self.ui["symbols"]:
+            with self.subTest(symbol=symbol["id"]):
+                drawings = [symbol[size] for size in ("small", "medium", "large")]
+                self.assertEqual(len(set(drawings)), 3)
+                ratios = set()
+                for svg in drawings:
+                    view_box = ElementTree.fromstring(svg).attrib["viewBox"]
+                    _, _, width, height = map(float, view_box.split())
+                    ratios.add(width / height)
+                self.assertEqual(len(ratios), 1)
+
     def test_waveforms_follow_each_oscillator_and_its_mixer_switch(self):
         symbols = {"Triangle": "@triangle", "Saw–Triangle": "@hybrid", "Sawtooth": "@saw",
                    "Reverse Sawtooth": "@reverse", "Square": "@square",
