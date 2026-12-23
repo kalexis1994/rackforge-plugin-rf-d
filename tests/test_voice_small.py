@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from check_rf_d_playable_voice import (
-    AREA, PLUGIN_ID, SMALL_INTERFACE, package_template, parameter_schema,
+    AREA, CONTROL_LAYOUT, PLUGIN_ID, SMALL_INTERFACE, package_template, parameter_schema,
 )
 from check_rf_d_voice_presets import FEATURES, prepare_catalog
 
@@ -84,6 +84,30 @@ class SmallInterfaceTests(unittest.TestCase):
                           if control["parameter"] == wave)
             choices = self.controls[wave]["kind"]["choices"]
             self.assertEqual(design["frames"], [symbols[choice["name"]] for choice in choices])
+
+    def test_stage_actions_follow_factory_switches_and_preserve_the_trigger_release(self):
+        layout = json.loads(CONTROL_LAYOUT.read_text(encoding="utf8"))
+        slots = {s["slot"]: s for s in layout["slots"]}
+        actions = self.ui["actions"]
+        self.assertEqual(len({a["id"] for a in actions}), 20)
+        for index, action in enumerate(actions):
+            with self.subTest(action=action["id"]):
+                parameter = self.controls[action["parameter"]]
+                self.assertFalse(parameter["flags"].get("read_only", False))
+                kind = parameter["kind"]
+                if "cycle" in action:
+                    self.assertEqual([step["choice"] for step in action["cycle"]],
+                                     [option["value"] for option in kind["choices"]])
+                if index % 10 >= 8:
+                    continue
+                slot = slots[f"switch-{index // 10 + 1}.{index % 10 + 1}"]
+                self.assertEqual(action["parameter"], slot["parameter_id"])
+                self.assertEqual(action.get("momentary", False), slot["mode"]["kind"] == "hold")
+                if kind["type"] == "float":
+                    self.assertEqual((action["value"], action["off_value"]),
+                                     (slot["mode"]["first"], slot["mode"]["second"]))
+        self.assertEqual(actions[16]["parameter"], "external_s_trigger")
+        self.assertTrue(actions[16]["momentary"])
 
 
 if __name__ == "__main__":
