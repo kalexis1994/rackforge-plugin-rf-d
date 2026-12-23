@@ -35,7 +35,7 @@ la versión elegida después de integrar varios bloques.
 
 GitHub Actions compila y prueba el paquete con el SDK y las herramientas
 de una revisión fija de RackForge. Para publicar, actualizá `VERSION`
-y subí el tag correspondiente, por ejemplo `v0.8.7`. El workflow
+y subí el tag correspondiente, por ejemplo `v0.8.8`. El workflow
 publica directamente en la release `RF-D.rfplugin` y su SHA-256 después de
 instalar el paquete en un store temporal y verificar el audio y los programas.
 En CI, el margen de 1,333 ms a 128 frames se comprueba con el reloj de
