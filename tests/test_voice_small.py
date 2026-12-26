@@ -69,11 +69,32 @@ class SmallInterfaceTests(unittest.TestCase):
                     ratios.add(width / height)
                 self.assertEqual(len(ratios), 1)
 
+    def test_instrument_sections_use_editable_factory_parameters(self):
+        home = self.ui["home"]
+        self.assertEqual(home["layout"], "instrument")
+        mixer, *sections = home["sections"]
+        self.assertEqual(len(sections), 11)
+        for section in home["sections"]:
+            for binding in section["controls"]:
+                descriptor = self.controls[binding["parameter"]]
+                self.assertFalse(descriptor["flags"].get("read_only", False))
+                if "choice_labels" in binding:
+                    self.assertEqual(len(binding["choice_labels"]), len(descriptor["kind"]["choices"]))
+        for index, row in enumerate(mixer["illustration_rows"]):
+            self.assertEqual(row["enabled_by"], mixer["controls"][index * 2]["parameter"])
+            self.assertEqual(row["parameter"], sections[index]["controls"][0]["parameter"])
+        for section, prefix in zip(sections[5:7], ["filter", "loudness"]):
+            self.assertEqual(section["diagram"], "ads")
+            self.assertEqual([item["parameter"] for item in section["controls"][:3]],
+                             [prefix + "_" + phase for phase in ["attack", "decay", "sustain"]])
+
     def test_waveforms_follow_each_oscillator_and_its_mixer_switch(self):
         symbols = {"Triangle": "@triangle", "Saw–Triangle": "@hybrid", "Sawtooth": "@saw",
                    "Reverse Sawtooth": "@reverse", "Square": "@square",
                    "Wide Pulse": "@wide", "Narrow Pulse": "@narrow"}
-        rows = self.ui["home"]["components"][0]["illustration_rows"]
+        mixer = self.ui["home"]["sections"][0]
+        self.assertEqual(mixer["diagram"], "oscillator_mixer")
+        rows = mixer["illustration_rows"]
         self.assertEqual(len(rows), 3)
         for index, row in enumerate(rows, start=1):
             wave = f"osc{index}_wave"

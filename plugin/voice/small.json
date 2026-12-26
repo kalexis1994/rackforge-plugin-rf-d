@@ -59,18 +59,111 @@
     }
   ],
   "home": {
-    "layout": "dashboard",
-    "components": [
-      {
-        "type": "program",
+    "layout": "instrument",
+    "sections": [
+      {"title": "Mixer", "diagram": "oscillator_mixer",
         "illustration_rows": [
-          { "parameter": "osc1_wave", "enabled_by": "osc1_enabled" },
-          { "parameter": "osc2_wave", "enabled_by": "osc2_enabled" },
-          { "parameter": "osc3_wave", "enabled_by": "osc3_enabled" }
+          {"parameter": "osc1_wave", "enabled_by": "osc1_enabled"},
+          {"parameter": "osc2_wave", "enabled_by": "osc2_enabled"},
+          {"parameter": "osc3_wave", "enabled_by": "osc3_enabled"}
+        ],
+        "controls": [
+          {"parameter": "osc1_enabled", "label": "OSC1"},
+          {"parameter": "saw_mix", "label": "Mix1"},
+          {"parameter": "osc2_enabled", "label": "OSC2"},
+          {"parameter": "osc2_level", "label": "Mix2"},
+          {"parameter": "osc3_enabled", "label": "OSC3"},
+          {"parameter": "osc3_level", "label": "Mix3"}
         ]
       },
-      { "type": "indicator", "parameter": "cutoff", "label": "Cut" },
-      { "type": "indicator", "parameter": "emphasis", "label": "Emph" }
+      {"title": "Osc 1", "diagram": "wave_selector",
+        "controls": [
+          {"parameter": "osc1_wave", "label": "Wave", "choice_labels": ["Tri", "Hybrid", "Saw", "Square", "Wide", "Narrow"]},
+          {"parameter": "osc1_range", "label": "Oct"},
+          {"parameter": "tune", "label": "Tune"}
+        ]
+      },
+      {"title": "Osc 2", "diagram": "wave_selector",
+        "controls": [
+          {"parameter": "osc2_wave", "label": "Wave", "choice_labels": ["Tri", "Hybrid", "Saw", "Square", "Wide", "Narrow"]},
+          {"parameter": "osc2_range", "label": "Oct"},
+          {"parameter": "osc2_frequency", "label": "Det"}
+        ]
+      },
+      {"title": "Osc 3", "diagram": "wave_selector",
+        "controls": [
+          {"parameter": "osc3_wave", "label": "Wave", "choice_labels": ["Tri", "Rev Saw", "Saw", "Square", "Wide", "Narrow"]},
+          {"parameter": "osc3_range", "label": "Oct"},
+          {"parameter": "osc3_frequency", "label": "Det"},
+          {"parameter": "osc3_tracking", "label": "Key"}
+        ]
+      },
+      {"title": "Sources", "diagram": "analog", "short_title": "Input",
+        "controls": [
+          {"parameter": "noise_enabled", "label": "Nse"},
+          {"parameter": "noise_level", "label": "Vol"},
+          {"parameter": "noise_color", "label": "Type", "choice_labels": ["Wht", "Pnk"]},
+          {"parameter": "external_enabled", "label": "In"},
+          {"parameter": "external_level", "label": "Ext"},
+          {"parameter": "output_feedback", "label": "Loop"}
+        ]
+      },
+      {"title": "Filter", "diagram": "low_pass", "rotary_controls": true,
+        "controls": [
+          {"parameter": "cutoff", "label": "Cut"},
+          {"parameter": "emphasis", "label": "Emp"},
+          {"parameter": "contour_amount", "label": "Amt"},
+          {"parameter": "filter_tracking_one_third", "label": "1/3"},
+          {"parameter": "filter_tracking_two_thirds", "label": "2/3"}
+        ]
+      },
+      {"title": "Filt Env", "diagram": "ads", "short_title": "F Env",
+        "controls": [
+          {"parameter": "filter_attack", "label": "Atk"},
+          {"parameter": "filter_decay", "label": "Dec"},
+          {"parameter": "filter_sustain", "label": "Sus"}
+        ]
+      },
+      {"title": "Amp Env", "diagram": "ads", "short_title": "A Env",
+        "controls": [
+          {"parameter": "loudness_attack", "label": "Atk"},
+          {"parameter": "loudness_decay", "label": "Dec"},
+          {"parameter": "loudness_sustain", "label": "Sus"},
+          {"parameter": "decay_enabled", "label": "Link"}
+        ]
+      },
+      {"title": "Mod", "diagram": "analog",
+        "controls": [
+          {"parameter": "modulation_mix", "label": "Mix"},
+          {"parameter": "mod_wheel", "label": "Wheel"},
+          {"parameter": "oscillator_modulation", "label": "Osc"},
+          {"parameter": "filter_modulation", "label": "VCF"}
+        ]
+      },
+      {"title": "Glide", "diagram": "analog",
+        "controls": [
+          {"parameter": "glide_enabled", "label": "On"},
+          {"parameter": "glide_time", "label": "Time"},
+          {"parameter": "glide_pedal", "label": "Pedal"},
+          {"parameter": "decay_pedal", "label": "Decay"}
+        ]
+      },
+      {"title": "Play", "diagram": "analog",
+        "controls": [
+          {"parameter": "voice_mode", "label": "Mode"},
+          {"parameter": "velocity_loudness", "label": "Vel"},
+          {"parameter": "pressure_filter", "label": "Touch"}
+        ]
+      },
+      {"title": "Output", "diagram": "analog", "short_title": "Out",
+        "controls": [
+          {"parameter": "main_output_enabled", "label": "Main"},
+          {"parameter": "output_level", "label": "Vol"},
+          {"parameter": "output_jack", "label": "Jack", "choice_labels": ["Hi", "Lo", "PH"]},
+          {"parameter": "headphones_level", "label": "PH"},
+          {"parameter": "tuner_a440", "label": "440"}
+        ]
+      }
     ]
   },
   "menu": {
